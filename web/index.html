@@ -78,7 +78,7 @@ h1 em{font-style:italic;color:var(--accent);font-weight:400}
 .lesson .ln{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
 .lesson .lt{font-size:.86rem;line-height:1.35;overflow-wrap:anywhere}
 .lesson .lc{font-family:var(--mono);font-size:.72rem;color:var(--muted);white-space:nowrap}
-.lesson .lc.done{color:var(--ok)}
+.lesson .lc.full{color:var(--ok)}
 .lessons .btn{width:100%;margin-top:8px}
 /* 首页整体字号和按钮缩小一点 */
 #home{font-size:14px}
@@ -491,7 +491,7 @@ function fillLessons(div, u){
   for (const L of u.lessons){
     const seen = L.ids.filter(id => S.seen[id]).length;
     const b = document.createElement("button"); b.className = "lesson";
-    b.innerHTML = `<span class="ln">${L.label}</span><span class="lt">${esc(L.t || L.label)}</span><span class="lc ${seen === L.ids.length ? "done" : ""}">${seen}/${L.ids.length}</span>`;
+    b.innerHTML = `<span class="ln">${L.label}</span><span class="lt">${esc(L.t || L.label)}</span><span class="lc ${seen === L.ids.length ? "full" : ""}">${seen}/${L.ids.length}</span>`;
     b.onclick = () => startLearn(L.ids, `${L.sname} · ${L.label}`, {kind:"lesson", n:L.n});
     box.appendChild(b);
   }
